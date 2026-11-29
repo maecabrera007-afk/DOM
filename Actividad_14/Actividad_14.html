@@ -3,20 +3,91 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculadora de presupuesto</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body class="bg-light">
     <div class="container mt-5" style="max-width: 400px;">
+        <div class="card p-4 shadow-sm mb-3">
             <div class="mb-3">
+                <label for="presupuesto" class="form-label">Presupuesto inicial:</label>
+                <input type="number" id="presupuesto" class="form-control" placeholder="Ej: 50000">
             </div>
-            <p class="form-label text-center"> </p>
-           
 
+            <div class="mb-3">
+                <label for="nombreGasto" class="form-label">Nombre del gasto:</label>
+                <input type="text" id="nombreGasto" class="form-control" placeholder="Ej: Transporte">
+            </div>
+
+            <div class="mb-3">
+                <label for="valorGasto" class="form-label">Valor del gasto:</label>
+                <input type="number" id="valorGasto" class="form-control" placeholder="Ej: 5000">
+            </div>
+
+            <button id="btnAgregar" type="button" class="btn btn-primary w-100">Agregar gasto</button>
+        </div>
+
+        <div class="card p-3 shadow-sm mb-3">
+            <p class="mb-1">Presupuesto inicial: <strong id="resumenInicial">$0</strong></p>
+            <p class="mb-1">Total gastado: <strong id="resumenGastado">$0</strong></p>
+            <p class="mb-0">Dinero restante: <strong id="resumenRestante">$0</strong></p>
+            <small id="alertaPresupuesto" class="text-danger fw-bold mt-2 d-none">Has superado tu presupuesto</small>
+        </div>
+
+        <ul id="listaGastos" class="list-group"></ul>
     </div>
 
     <script>
-       
+        const inputPresupuesto = document.getElementById("presupuesto");
+        const inputNombre = document.getElementById("nombreGasto");
+        const inputValor = document.getElementById("valorGasto");
+        const btnAgregar = document.getElementById("btnAgregar");
+
+        const resumenInicial = document.getElementById("resumenInicial");
+        const resumenGastado = document.getElementById("resumenGastado");
+        const resumenRestante = document.getElementById("resumenRestante");
+        const alertaPresupuesto = document.getElementById("alertaPresupuesto");
+        const listaGastos = document.getElementById("listaGastos");
+
+        let totalGastado = 0;
+
+        function actualizarResumen() {
+            const inicial = parseFloat(inputPresupuesto.value) || 0;
+            const restante = inicial - totalGastado;
+
+            resumenInicial.textContent = `$${inicial}`;
+            resumenGastado.textContent = `$${totalGastado}`;
+            resumenRestante.textContent = `$${restante}`;
+
+            if (restante < 0) {
+                resumenRestante.className = "text-danger";
+                alertaPresupuesto.classList.remove("d-none");
+            } else {
+                resumenRestante.className = "";
+                alertaPresupuesto.classList.add("d-none");
+            }
+        }
+
+        inputPresupuesto.addEventListener("input", actualizarResumen);
+
+        btnAgregar.addEventListener("click", () => {
+            const nombre = inputNombre.value.trim();
+            const valor = parseFloat(inputValor.value);
+
+            if (nombre === "" || isNaN(valor) || valor <= 0) return;
+
+            totalGastado += valor;
+
+            const item = document.createElement("li");
+            item.className = "list-group-item d-flex justify-content-between";
+            item.innerHTML = `<span>${nombre}</span><strong>$${valor}</strong>`;
+            listaGastos.appendChild(item);
+
+            actualizarResumen();
+
+            inputNombre.value = "";
+            inputValor.value = "";
+        });
     </script>
 </body>
 </html>

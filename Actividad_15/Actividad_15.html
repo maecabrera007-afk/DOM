@@ -3,20 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Gestor de tareas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body class="bg-light">
-    <div class="container mt-5" style="max-width: 400px;">
+    <div class="container mt-5" style="max-width: 450px;">
+        <div class="card p-4 shadow-sm mb-3">
             <div class="mb-3">
+                <label for="inputTarea" class="form-label">Tarea:</label>
+                <input type="text" id="inputTarea" class="form-control" placeholder="Escribe una tarea">
             </div>
-            <p class="form-label text-center"> </p>
-           
 
+            <div class="mb-3">
+                <label for="selectPrioridad" class="form-label">Prioridad:</label>
+                <select id="selectPrioridad" class="form-select">
+                    <option value="Baja">Baja</option>
+                    <option value="Media">Media</option>
+                    <option value="Alta">Alta</option>
+                </select>
+            </div>
+
+            <button id="btnAgregar" type="button" class="btn btn-primary w-100">Agregar tarea</button>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-2">
+            <span>Pendientes: <strong id="contadorPendientes">0</strong></span>
+            <div class="btn-group btn-group-sm">
+                <button type="button" class="btn btn-outline-secondary" data-filtro="todas">Todas</button>
+                <button type="button" class="btn btn-outline-secondary" data-filtro="pendientes">Pendientes</button>
+                <button type="button" class="btn btn-outline-secondary" data-filtro="completadas">Completadas</button>
+            </div>
+        </div>
+
+        <ul id="listaTareas" class="list-group"></ul>
     </div>
 
     <script>
-       
+        const inputTarea = document.getElementById("inputTarea");
+        const selectPrioridad = document.getElementById("selectPrioridad");
+        const btnAgregar = document.getElementById("btnAgregar");
+        const listaTareas = document.getElementById("listaTareas");
+        const contadorPendientes = document.getElementById("contadorPendientes");
+        const botonesFiltro = document.querySelectorAll("[data-filtro]");
+
+        let filtroActual = "todas";
+
+        function actualizarVista() {
+            const tareas = listaTareas.querySelectorAll("li");
+            let pendientes = 0;
+
+            tareas.forEach(tarea => {
+                const completada = tarea.dataset.completada === "true";
+                if (!completada) pendientes++;
+
+                if (filtroActual === "pendientes" && completada) {
+                    tarea.classList.add("d-none");
+                } else if (filtroActual === "completadas" && !completada) {
+                    tarea.classList.add("d-none");
+                } else {
+                    tarea.classList.remove("d-none");
+                }
+            });
+
+            contadorPendientes.textContent = pendientes;
+        }
+
+        btnAgregar.addEventListener("click", () => {
+            const texto = inputTarea.value.trim();
+            const prioridad = selectPrioridad.value;
+
+            if (texto === "") return;
+
+            const item = document.createElement("li");
+            item.className = "list-group-item d-flex justify-content-between align-items-center";
+            item.dataset.completada = "false";
+            item.title = `Prioridad: ${prioridad} | Haz clic en Completar o Eliminar`;
+
+            item.innerHTML = `
+                <div>
+                    <span class="texto-tarea">${texto}</span>
+                    <span class="badge bg-secondary ms-1">${prioridad}</span>
+                </div>
+                <div class="d-flex gap-1">
+                    <button type="button" class="btn btn-success btn-sm btn-completar">Completar</button>
+                    <button type="button" class="btn btn-danger btn-sm btn-eliminar">Eliminar</button>
+                </div>
+            `;
+
+            item.querySelector(".btn-completar").addEventListener("click", () => {
+                item.dataset.completada = "true";
+                item.querySelector(".texto-tarea").classList.add("text-decoration-line-through", "text-muted");
+                item.querySelector(".btn-completar").disabled = true;
+                actualizarVista();
+            });
+
+            item.querySelector(".btn-eliminar").addEventListener("click", () => {
+                item.remove();
+                actualizarVista();
+            });
+
+            listaTareas.appendChild(item);
+            inputTarea.value = "";
+            actualizarVista();
+        });
+
+        botonesFiltro.forEach(boton => {
+            boton.addEventListener("click", () => {
+                filtroActual = boton.dataset.filtro;
+                actualizarVista();
+            });
+        });
     </script>
 </body>
 </html>

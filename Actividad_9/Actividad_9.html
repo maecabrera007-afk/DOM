@@ -3,20 +3,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tarjeta de pefi</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body class="bg-light">
     <div class="container mt-5" style="max-width: 400px;">
+        <div class="card p-4 shadow-sm mb-4">
             <div class="mb-3">
+                <label for="inputNombre" class="form-label">Nombre:</label>
+                <input type="text" id="inputNombre" class="form-control" placeholder="Escribe tu nombre">
             </div>
-            <p class="form-label text-center"> </p>
-           
 
+            <div class="mb-3">
+                <label for="inputProfesion" class="form-label">Profesión:</label>
+                <input type="text" id="inputProfesion" class="form-control" placeholder="Escribe tu profesión">
+            </div>
+
+            <div>
+                <label for="inputFoto" class="form-label">URL de la foto:</label>
+                <input type="url" id="inputFoto" class="form-control" placeholder="https://ejemplo.com/foto.jpg">
+            </div>
+        </div>
+
+        <div class="card text-center shadow-sm">
+            <div class="card-body p-4">
+                <img 
+                    id="tarjetaFoto" 
+                    src="https://placehold.co/120x120?text=Foto" 
+                    alt="Foto de perfil" 
+                    class="rounded-circle mb-3 object-fit-cover" 
+                    width="120" 
+                    height="120"
+                >
+                <h5 id="tarjetaNombre" class="card-title mb-1">Tu nombre</h5>
+                <p id="tarjetaProfesion" class="card-text text-muted">Tu profesión</p>
+            </div>
+        </div>
     </div>
 
     <script>
-       
+        const inputNombre = document.getElementById("inputNombre");
+        const inputProfesion = document.getElementById("inputProfesion");
+        const inputFoto = document.getElementById("inputFoto");
+
+        const tarjetaNombre = document.getElementById("tarjetaNombre");
+        const tarjetaProfesion = document.getElementById("tarjetaProfesion");
+        const tarjetaFoto = document.getElementById("tarjetaFoto");
+
+        const fotoPorDefecto = "https://placehold.co/120x120?text=Foto";
+
+        inputNombre.addEventListener("input", () => {
+            tarjetaNombre.textContent = inputNombre.value.trim() || "Tu nombre";
+        });
+
+        inputProfesion.addEventListener("input", () => {
+            tarjetaProfesion.textContent = inputProfesion.value.trim() || "Tu profesión";
+        });
+
+        inputFoto.addEventListener("input", () => {
+            const url = inputFoto.value.trim();
+            tarjetaFoto.src = url || fotoPorDefecto;
+        });
+
+        tarjetaFoto.addEventListener("error", () => {
+            tarjetaFoto.src = fotoPorDefecto;
+        });
     </script>
 </body>
 </html>

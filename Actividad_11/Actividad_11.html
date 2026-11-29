@@ -3,20 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Formulario de registro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body class="bg-light">
     <div class="container mt-5" style="max-width: 400px;">
-            <div class="mb-3">
-            </div>
-            <p class="form-label text-center"> </p>
-           
+        <div class="card p-4 shadow-sm">
+            <form id="formRegistro" novalidate>
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre:</label>
+                    <input type="text" id="nombre" class="form-control" placeholder="Escribe tu nombre">
+                    <div id="errorNombre" class="invalid-feedback"></div>
+                </div>
 
+                <div class="mb-3">
+                    <label for="correo" class="form-label">Correo electrónico:</label>
+                    <input type="email" id="correo" class="form-control" placeholder="ejemplo@correo.com">
+                    <div id="errorCorreo" class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="edad" class="form-label">Edad:</label>
+                    <input type="number" id="edad" class="form-control" placeholder="Ej: 20">
+                    <div id="errorEdad" class="invalid-feedback"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Registrarme</button>
+            </form>
+
+            <div id="mensajeExito" class="alert alert-success mt-3 mb-0 d-none" role="alert">
+                Registro completado correctamente.
+            </div>
+        </div>
     </div>
 
     <script>
-       
+        const formRegistro = document.getElementById("formRegistro");
+        const inputNombre = document.getElementById("nombre");
+        const inputCorreo = document.getElementById("correo");
+        const inputEdad = document.getElementById("edad");
+
+        const errorNombre = document.getElementById("errorNombre");
+        const errorCorreo = document.getElementById("errorCorreo");
+        const errorEdad = document.getElementById("errorEdad");
+        const mensajeExito = document.getElementById("mensajeExito");
+
+        formRegistro.addEventListener("submit", (event) => {
+            event.preventDefault();
+
+            let esValido = true;
+            mensajeExito.classList.add("d-none");
+
+            const nombre = inputNombre.value.trim();
+            if (nombre === "") {
+                inputNombre.classList.add("is-invalid");
+                errorNombre.textContent = "El nombre no puede estar vacío.";
+                esValido = false;
+            } else {
+                inputNombre.classList.remove("is-invalid");
+                errorNombre.textContent = "";
+            }
+
+            const correo = inputCorreo.value.trim();
+            if (correo === "" || !correo.includes("@")) {
+                inputCorreo.classList.add("is-invalid");
+                errorCorreo.textContent = "Escribe un correo válido que incluya @.";
+                esValido = false;
+            } else {
+                inputCorreo.classList.remove("is-invalid");
+                errorCorreo.textContent = "";
+            }
+
+            const edad = parseInt(inputEdad.value, 10);
+            if (isNaN(edad) || edad < 18) {
+                inputEdad.classList.add("is-invalid");
+                errorEdad.textContent = "Debes ingresar una edad mayor o igual a 18.";
+                esValido = false;
+            } else {
+                inputEdad.classList.remove("is-invalid");
+                errorEdad.textContent = "";
+            }
+
+            if (esValido) {
+                mensajeExito.classList.remove("d-none");
+                formRegistro.reset();
+            }
+        });
     </script>
 </body>
 </html>

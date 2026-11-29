@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiador de color</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body class="bg-light">
+    <div class="container mt-5" style="max-width: 400px;">
+        <div class="mb-3">
+            <label for="selectorColor" class="form-label">Elige un color para la tarjeta:</label>
+            <select id="selectorColor" class="form-select">
+                <option value="#ffffff" selected>Blanco </option>
+                <option value="#cfe2ff">Azul</option>
+                <option value="#d1e7dd">Verde</option>
+                <option value="#fff3cd">Amarillo</option>
+                <option value="#f8d7da">Rosa</option>
+            </select>
+        </div>
+
+        <div id="tarjeta" class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Título </h5>
+                <p class="card-text">Este es el texto de la tarjeta.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const selectorColor = document.getElementById("selectorColor");
+        const tarjeta = document.getElementById("tarjeta");
+
+        selectorColor.addEventListener("change", () => {
+            tarjeta.style.backgroundColor = selectorColor.value;
+        });
+    </script>
+</body>
+</html>

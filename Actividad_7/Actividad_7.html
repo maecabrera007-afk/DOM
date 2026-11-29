@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de contraseña</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+</head>
+<body class="bg-light">
+    <div class="container mt-5" style="max-width: 400px;">
+        <div class="card p-4 shadow-sm">
+            <div class="mb-2">
+                <label for="password" class="form-label">Contraseña:</label>
+                <input type="password" id="password" class="form-control" placeholder="Escribe tu contraseña">
+            </div>
+
+            <small id="mensajeAyuda" class="form-text fw-semibold"></small>
+        </div>
+    </div>
+
+    <script>
+        const inputPassword = document.getElementById("password");
+        const mensajeAyuda = document.getElementById("mensajeAyuda");
+
+        inputPassword.addEventListener("input", () => {
+            const longitud = inputPassword.value.length;
+
+            if (longitud === 0) {
+                mensajeAyuda.textContent = "";
+            } else if (longitud < 6) {
+                mensajeAyuda.className = "form-text fw-semibold text-danger";
+                mensajeAyuda.textContent = "Contraseña muy corta.";
+            } else if (longitud <= 9) {
+                mensajeAyuda.className = "form-text fw-semibold text-warning";
+                mensajeAyuda.textContent = "Contraseña aceptable.";
+            } else {
+                mensajeAyuda.className = "form-text fw-semibold text-success";
+                mensajeAyuda.textContent = "Contraseña fuerte.";
+            }
+        });
+    </script>
+</body>
+</html>

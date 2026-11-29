@@ -3,20 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Semáforo interactivo</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body class="bg-light">
     <div class="container mt-5" style="max-width: 400px;">
-            <div class="mb-3">
+        <div class="card bg-dark p-4 shadow-sm mx-auto mb-3" style="width: 130px;">
+            <div class="d-flex flex-column align-items-center gap-3">
+                <div id="luzRoja" class="rounded-circle bg-secondary opacity-25" style="width: 60px; height: 60px;"></div>
+                <div id="luzAmarilla" class="rounded-circle bg-secondary opacity-25" style="width: 60px; height: 60px;"></div>
+                <div id="luzVerde" class="rounded-circle bg-secondary opacity-25" style="width: 60px; height: 60px;"></div>
             </div>
-            <p class="form-label text-center"> </p>
-           
+        </div>
 
+        <p id="estado" class="text-center fw-bold fs-5 mb-3">Elige una luz</p>
+
+        <div class="d-flex gap-2">
+            <button id="btnRojo" type="button" class="btn btn-danger w-100">Rojo</button>
+            <button id="btnAmarillo" type="button" class="btn btn-warning w-100">Amarillo</button>
+            <button id="btnVerde" type="button" class="btn btn-success w-100">Verde</button>
+        </div>
     </div>
 
     <script>
-       
+        const luzRoja = document.getElementById("luzRoja");
+        const luzAmarilla = document.getElementById("luzAmarilla");
+        const luzVerde = document.getElementById("luzVerde");
+        const estado = document.getElementById("estado");
+
+        const luces = [luzRoja, luzAmarilla, luzVerde];
+
+        function activarLuz(luzSeleccionada, claseColor, mensaje, claseTexto) {
+            luces.forEach(luz => {
+                luz.className = "rounded-circle bg-secondary opacity-25";
+            });
+
+            luzSeleccionada.className = `rounded-circle ${claseColor}`;
+
+            estado.className = `text-center fw-bold fs-5 mb-3 ${claseTexto}`;
+            estado.textContent = mensaje;
+        }
+
+        document.getElementById("btnRojo").addEventListener("click", () => {
+            activarLuz(luzRoja, "bg-danger", "Detente", "text-danger");
+        });
+
+        document.getElementById("btnAmarillo").addEventListener("click", () => {
+            activarLuz(luzAmarilla, "bg-warning", "Precaución", "text-warning");
+        });
+
+        document.getElementById("btnVerde").addEventListener("click", () => {
+            activarLuz(luzVerde, "bg-success", "Puedes avanzar", "text-success");
+        });
     </script>
 </body>
 </html>

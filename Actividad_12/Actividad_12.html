@@ -3,20 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Generador de tabla de multiplicar</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 </head>
 <body class="bg-light">
     <div class="container mt-5" style="max-width: 400px;">
+        <div class="card p-4 shadow-sm mb-3">
             <div class="mb-3">
+                <label for="numero" class="form-label">Ingresa un número:</label>
+                <input type="number" id="numero" class="form-control" placeholder="Ej: 5">
+                <small id="mensajeError" class="text-danger fw-semibold d-block mt-1"></small>
             </div>
-            <p class="form-label text-center"> </p>
-           
 
+            <button id="btnGenerar" type="button" class="btn btn-primary w-100">Generar tabla</button>
+        </div>
+
+        <div id="contenedorTabla"></div>
     </div>
 
     <script>
-       
+        const inputNumero = document.getElementById("numero");
+        const btnGenerar = document.getElementById("btnGenerar");
+        const mensajeError = document.getElementById("mensajeError");
+        const contenedorTabla = document.getElementById("contenedorTabla");
+
+        btnGenerar.addEventListener("click", () => {
+            const numero = parseFloat(inputNumero.value);
+
+            if (isNaN(numero)) {
+                inputNumero.classList.add("is-invalid");
+                mensajeError.textContent = "Por favor, escribe un número válido.";
+                contenedorTabla.innerHTML = "";
+                return;
+            }
+
+            inputNumero.classList.remove("is-invalid");
+            mensajeError.textContent = "";
+
+            let filasHTML = "";
+            for (let i = 1; i <= 10; i++) {
+                filasHTML += `
+                    <tr>
+                        <td>${numero} × ${i}</td>
+                        <td class="fw-bold">${numero * i}</td>
+                    </tr>
+                `;
+            }
+
+            contenedorTabla.innerHTML = `
+                <table class="table table-bordered table-striped text-center bg-white shadow-sm">
+                    <thead class="table-primary">
+                        <tr>
+                            <th>Operación</th>
+                            <th>Resultado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${filasHTML}
+                    </tbody>
+                </table>
+            `;
+        });
     </script>
 </body>
 </html>
